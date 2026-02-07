@@ -22,6 +22,9 @@ const StudyMat = () => {
   const [activeTopic, setActiveTopic] = useState("");
     const navigate = useNavigate();
   const [content, setContent] = useState("");
+  const [showActivationModal, setShowActivationModal] = useState(false);
+
+    const isActivated = localStorage.getItem("isActivated") === "true";
   const [playing, setPlaying] = useState(false);
 const [open, setOpen] = useState(false);
   /* =======================
@@ -39,8 +42,29 @@ const [open, setOpen] = useState(false);
     window.api.getStudySubjects()
       .then((data) => {
         console.log("✅ Study subjects loaded:", data);
+        // setSubjects(data);
+        // if (data.length) setSubject(data[0]);
         setSubjects(data);
-        if (data.length) setSubject(data[0]);
+
+if (!data.length) return;
+
+// If user is NOT activated → force English as default
+if (!isActivated) {
+  const english = data.find(
+    (s) => s.toLowerCase() === "english"
+  );
+
+  if (english) {
+    setSubject(english);
+  } else {
+    // fallback just in case English doesn't exist
+    setSubject(data[0]);
+  }
+} else {
+  // Activated users → normal behavior
+  setSubject(data[0]);
+}
+
       })
       .catch((err) => {
         console.error("❌ Failed to load study subjects:", err);
@@ -122,10 +146,23 @@ const [open, setOpen] = useState(false);
           <div
             key={s}
             className={`subject-item ${s === subject ? "active" : ""}`}
+            // onClick={() => {
+            //   setSubject(s);
+            //   setOpen(false);
+            // }}
             onClick={() => {
-              setSubject(s);
-              setOpen(false);
-            }}
+  // If not activated and subject is NOT English
+  if (!isActivated && s.toLowerCase() !== "english") {
+    setShowActivationModal(true);
+    setOpen(false);
+    return;
+  }
+
+  // Otherwise allow
+  setSubject(s);
+  setOpen(false);
+}}
+
           >
             {s}
           </div>
@@ -151,7 +188,16 @@ const [open, setOpen] = useState(false);
       className={`topic-item ${
         activeTopic === file ? "active" : ""
       }`}
-      onClick={() => setActiveTopic(file)}
+      // onClick={() => setActiveTopic(file)}
+      onClick={() => {
+  if (!isActivated && subject.toLowerCase() !== "english") {
+    setShowActivationModal(true);
+    return;
+  }
+
+  setActiveTopic(file);
+}}
+
     >
       {/* ICON CONTAINER */}
       <div className="topic-icon">
@@ -198,6 +244,35 @@ const [open, setOpen] = useState(false);
             <FaStop />
           </button>
         </div>
+        {showActivationModal && (
+  <div className="activation-modal-overlay">
+    <div className="activation-modal">
+      <h2>Activation Required</h2>
+      <p>
+        This subject is locked.
+        <br />
+        Activate the app to access all study materials.
+      </p>
+
+      <div className="modal-actions">
+        <button
+          className="cancel-btn"
+          onClick={() => setShowActivationModal(false)}
+        >
+          Cancel
+        </button>
+
+        <button
+          className="activate-btn"
+          onClick={() => navigate("/activate")}
+        >
+          Activate
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
       </main>
     </div>
   );

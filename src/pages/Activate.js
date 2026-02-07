@@ -10,7 +10,8 @@ import AddUser from "./AddUser";
 import "./admin.css";
 import { useNavigate } from "react-router-dom";
 import SideNav from "./SideNav";
-
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const Activate = () => {
   const [activeTab, setActiveTab] = useState("key");
   const [showModal, setShowModal] = useState(false);
@@ -19,189 +20,126 @@ const [pin, setPin] = useState("");
 const [phoneNumber, setPhoneNumber] = useState("");
 
   const navigate = useNavigate();
-// const activate = async () => {
-//   if (!license.trim()) {
-//     alert("Please enter an activation key");
-//     return;
-//   }
-
-//   const res = await window.api.activateApp(license);
-
-//   if (res.status === 200) {
-//     localStorage.setItem("isActivated", "true");
-//     localStorage.setItem("activationKey", license);
-
-//     alert("Activated successfully");
-
-//     navigate("/dashboard"); // or wherever
-//   } else {
-//     alert(res.message);
-//   }
-// };
-
-// const activateWithPin = async () => {
-//   if (!pin.trim() || !phoneNumber.trim()) {
-//     alert("PIN and phone number are required");
-//     return;
-//   }
-
-//   const res = await window.api.activateWithPin({
-//     pin,
-//     phoneNumber,
-//     platform: "desktop",
-//   });
-
-//   if (res.key) {
-//     // backend returned activation key → activate app
-//     const final = await window.api.activateApp(res.key);
-
-//     if (final.status === 200) {
-//       alert("Activated successfully");
-//       navigate("/dashboard");
-//     } else {
-//       alert(final.message);
-//     }
-//   } else {
-//     alert(res.message || "Invalid PIN");
-//   }
-// };
 
 
 
 
-
-// const activateWithPin = async () => {
-//   if (!pin.trim() || !phoneNumber.trim()) {
-//     alert("PIN and phone number are required");
-//     return;
-//   }
-
-//   const res = await window.api.activateWithPin({
-//     pin,
-//     phoneNumber,
-//     platform: "desktop",
-//   });
-
-//   if (res.key) {
-//     try {
-//       // Try to finalize activation
-//       const final = await window.api.activateApp(res.key);
-
-//       if (final.status === 200) {
-//         alert("Activated successfully");
-//         navigate("/dashboard");
-//       } else {
-//         // If final activation fails, ignore crash and still allow
-//         console.warn("Activation step failed:", final.message);
-//         alert(
-//           "PIN accepted. Activation may not be finalized, but you can continue."
-//         );
-//         navigate("/dashboard");
-//       }
-//     } catch (err) {
-//       console.error("Error finalizing activation:", err);
-//       alert(
-//         "PIN accepted. Activation may not be finalized, but you can continue."
-//       );
-//       navigate("/dashboard");
-//     }
-//   } else {
-//     alert(res.message || "Invalid PIN");
-//   }
-// };
 
 // const activate = async () => {
-//   if (!license.trim()) {
-//     alert("Please enter an activation key");
-//     return;
-//   }
+//   if (!license.trim()) return alert("Enter activation key");
 
 //   try {
 //     const res = await window.api.activateApp(license);
-
-//     if (res.status) {
-//       alert(
-//         `Activation successful!\nActivation Key: ${res.key || license}\nMessage: ${res.message}`
-//       );
+//     if (res.status && res.activationKey) {
 //       localStorage.setItem("isActivated", "true");
-//       // localStorage.setItem("activationKey", license);
-//       localStorage.setItem("activationKey", res.activationKey); 
+//       localStorage.setItem("activationKey", res.activationKey);
+//       alert("Activated successfully!");
 //       navigate("/dashboard");
 //     } else {
-//       // fallback if server returned invalid response
-//       alert(
-//         `Activation failed or server returned invalid response.\nYou can try again later.`
-//       );
+//       alert(res.message || "Activation failed");
 //     }
 //   } catch (err) {
-//     console.error("Activation error:", err);
-//     alert(
-//       `Activation failed: ${err.message}\nYou can try using the PIN option.`
-//     );
+//     alert("Activation failed: " + err.message);
 //   }
 // };
-
-// const activateWithPin = async () => {
-//   if (!pin.trim() || !phoneNumber.trim()) {
-//     alert("PIN and phone number are required");
-//     return;
-//   }
-
-//   try {
-//     const res = await window.api.activateWithPin({ pin, phoneNumber });
-
-//     if (res.key) {
-//       alert(`PIN accepted!\nActivation Key: ${res.key}\nMessage: ${res.message}`);
-//       localStorage.setItem("isActivated", "true");
-//       localStorage.setItem("activationKey", res.key);
-//       navigate("/dashboard");
-//     } else {
-//       alert(res.message || "Invalid PIN or server error");
-//     }
-//   } catch (err) {
-//     console.error("Activation with PIN error:", err);
-//     alert("Network error or invalid response from server");
-//   }
-// };
-
 const activate = async () => {
-  if (!license.trim()) return alert("Enter activation key");
+  if (!license.trim()) {
+    toast.error("Enter activation key");
+    return;
+  }
 
   try {
     const res = await window.api.activateApp(license);
-    if (res.status && res.activationKey) {
+
+    console.log("[Activate] response:", res);
+
+    if (res?.status === true) {
       localStorage.setItem("isActivated", "true");
-      localStorage.setItem("activationKey", res.activationKey);
-      alert("Activated successfully!");
-      navigate("/dashboard");
+      localStorage.setItem("activationKey", res.key);
+// Extract Product Key from sms
+let productKey = "";
+
+if (res.sms) {
+  const match = res.sms.match(/Product Key:([A-Z0-9\-]+)/i);
+  if (match) {
+    productKey = match[1];
+    localStorage.setItem("productKey", productKey);
+  }
+}
+
+      toast.success("Activation successful 🎉");
+
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1200);
     } else {
-      alert(res.message || "Activation failed");
+      toast.error(res?.message || "Activation failed");
     }
   } catch (err) {
-    alert("Activation failed: " + err.message);
+    console.error(err);
+    toast.error("Activation failed. Try again.");
   }
 };
 
+// const activateWithPin = async () => {
+//   if (!pin.trim() || !phoneNumber.trim()) return alert("PIN and phone number required");
+
+//   try {
+//     const res = await window.api.activateWithPin({ pin, phoneNumber });
+//     if (res.status && res.activationKey) {
+//       localStorage.setItem("isActivated", "true");
+//       localStorage.setItem("activationKey", res.activationKey);
+//       alert("Activated successfully!");
+//       navigate("/dashboard");
+//     } else {
+//       alert(res.message || "Invalid PIN");
+//     }
+//   } catch (err) {
+//     alert("Activation failed: " + err.message);
+//   }
+// };
 const activateWithPin = async () => {
-  if (!pin.trim() || !phoneNumber.trim()) return alert("PIN and phone number required");
+  if (!pin.trim() || !phoneNumber.trim()) {
+    toast.error("PIN and phone number required");
+    return;
+  }
 
   try {
     const res = await window.api.activateWithPin({ pin, phoneNumber });
-    if (res.status && res.activationKey) {
+
+    console.log("[ActivateWithPin] response:", res);
+
+    if (res?.status === true) {
       localStorage.setItem("isActivated", "true");
-      localStorage.setItem("activationKey", res.activationKey);
-      alert("Activated successfully!");
-      navigate("/dashboard");
+      localStorage.setItem("activationKey", res.key);
+// Extract Product Key from sms
+let productKey = "";
+
+if (res.sms) {
+  const match = res.sms.match(/Product Key:([A-Z0-9\-]+)/i);
+  if (match) {
+    productKey = match[1];
+    localStorage.setItem("productKey", productKey);
+  }
+}
+
+      toast.success("Activation successful 🎉");
+
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 1200);
     } else {
-      alert(res.message || "Invalid PIN");
+      toast.error(res?.message || "Invalid PIN");
     }
   } catch (err) {
-    alert("Activation failed: " + err.message);
+    console.error(err);
+    toast.error("Activation failed. Try again.");
   }
 };
 
   return (
     <div className="dashboard">
+      <ToastContainer position="top-right" autoClose={3000} />
       {/* SIDEBAR */}
     <SideNav />
 

@@ -11,6 +11,7 @@ export default function Settings() {
 
   const [notifications, setNotifications] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
+const productKey = localStorage.getItem("productKey");
 
   return (
     <div className="settings-wrapper">
@@ -75,11 +76,29 @@ export default function Settings() {
             <p>{user.email || "Email"}</p>
         </div>
 
-        <div className="info-card">
+        {/* <div className="info-card">
           <strong>Device</strong>
           <p>Product ID</p>
           <small>App version 2.0.123</small>
-        </div>
+        </div> */}
+        <div className="info-card">
+  <strong>Device</strong>
+
+  {productKey ? (
+    <>
+      <p>
+        <strong>Product Key</strong>
+        <br />
+        <code style={{ fontSize: "0.85rem" }}>{productKey}</code>
+      </p>
+    </>
+  ) : (
+    <p>Not activated</p>
+  )}
+
+  <small>App version 2.0.123</small>
+</div>
+
       </div>
 
       {/* Legal */}
