@@ -46,59 +46,15 @@ const Dashboard = () => {
   const [open, setOpen] = useState(false);
   const [profiles, setProfiles] = useState([]);
   const dropdownRef = useRef(null);
-  
-  const [visions, setVisions] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const isActivated = localStorage.getItem("isActivated") === "true";
 
-  useEffect(() => {
-    const fetchVisions = async () => {
-      try {
-        // Get the token from localStorage or a global state
-        const token = localStorage.getItem("jwtToken"); // Change this based on your actual method of storing the token
+const handleActivationClick = () => {
+  if (!isActivated) {
+    navigate("/activate"); // 👈 wherever your activation page is
+  }
+};
 
-        if (!token) {
-          console.error("No authentication token found");
-          return;
-        }
-        console.log("API URL:", `${apiUrl}/api/get-all`);
-        console.log("Auth Token:", token);
-
-        // Add token to the headers
-        const response = await axios.get(`${apiUrl}/api/get-all`, {
-          headers: {
-            Authorization: `Bearer ${token}`, // Adding the token to Authorization header
-          },
-        });
-        console.log("Full Response:", response);
-
-        setVisions(response.data); // Assuming the API response contains the visions
-      } catch (error) {
-        console.error("Error fetching visions:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchVisions();
-  }, []);
-function FeatureCard({ title, active }) {
-  return (
-    <div className={`feature-card ${active ? "active" : ""}`}>
-      <div className="icon" />
-      <p>{title}</p>
-    </div>
-  );
-}
   // Paginate the cards
-
-  const updateTableData = async () => {
-    try {
-      const response = await axios.get(`${apiUrl}/api/get-all`);
-      setVisions(response.data); // Update the visions state with the new list
-    } catch (error) {
-      console.error("Error fetching updated visions:", error);
-    }
-  };
 
   const boxColors = [
     "#f4f4f4", // Red
@@ -183,10 +139,21 @@ useEffect(() => {
       </button>
       </header>
 
-           <p className="subtitle">
-            Hello there, we have a study plan drafted just for you.
-          </p>
-          <button className="primary-btn2">Get started</button>
+        <p className="subtitle">
+  Hello there, we have a study plan drafted just for you.
+</p>
+
+<div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+  <button className="primary-btn2">Get started</button>
+
+  <button
+    className={isActivated ? "activated-btn" : "activation-btn"}
+    onClick={handleActivationClick}
+    disabled={isActivated}
+  >
+    {isActivated ? "Activated ✓" : "Activate Account"}
+  </button>
+</div>
 
       {/* BODY CONTENT */}
       <div className="body-content">

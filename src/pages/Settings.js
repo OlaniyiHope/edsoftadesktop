@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuth from "./useAuth";
 import "./admin.css";
@@ -11,7 +11,18 @@ export default function Settings() {
 
   const [notifications, setNotifications] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
-const productKey = localStorage.getItem("productKey");
+// const productKey = localStorage.getItem("productKey");
+const [productKey, setProductKey] = useState(null);
+
+useEffect(() => {
+  const loadProductKey = async () => {
+  const key = await window.api.getProductKey();
+
+    setProductKey(key);
+  };
+
+  loadProductKey();
+}, []);
 
   return (
     <div className="settings-wrapper">
@@ -89,7 +100,11 @@ const productKey = localStorage.getItem("productKey");
       <p>
         <strong>Product Key</strong>
         <br />
-        <code style={{ fontSize: "0.85rem" }}>{productKey}</code>
+        {/* <code style={{ fontSize: "0.85rem" }}>{productKey}</code> */}
+        <code style={{ fontSize: "0.85rem" }}>
+  {productKey.replace(/-/g, "")}
+</code>
+
       </p>
     </>
   ) : (

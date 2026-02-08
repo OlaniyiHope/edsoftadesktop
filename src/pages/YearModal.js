@@ -1,74 +1,138 @@
+// import { useState, useEffect } from "react";
+// import { FaTimes } from "react-icons/fa";
+// import "./admin.css";
+
+// const YearModal = ({ open, onClose, subject, topics, onSubmit }) => {
+//   const [selectedTopics, setSelectedTopics] = useState([]);
+
+//   useEffect(() => {
+//     setSelectedTopics([]);
+//   }, [subject, topics]);
+
+//   if (!open) return null;
+
+//   const handleCheckboxChange = (topic) => {
+//     if (selectedTopics.includes(topic)) {
+//       setSelectedTopics(selectedTopics.filter((t) => t !== topic));
+//     } else {
+//       setSelectedTopics([...selectedTopics, topic]);
+//     }
+//   };
+
+//   const handleSelectAll = () => {
+//     if (selectedTopics.length === topics.length) {
+//       setSelectedTopics([]);
+//     } else {
+//       setSelectedTopics([...topics]);
+//     }
+//   };
+
+//   const handleSubmit = () => {
+//     onSubmit(subject, selectedTopics);
+//     onClose();
+//   };
+
+//   return (
+//     <div className="modal-overlay" onClick={onClose}>
+//       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+//         <button className="modal-close" onClick={onClose}>
+//           <FaTimes />
+//         </button>
+
+//         <h3 className="modal-title">{subject} - Select Year</h3>
+//         <p className="modal-subtitle">Choose one or more year for your practice test.</p>
+
+//         <div className="select-all">
+//           <label className="topic-input">
+//             <input
+//               type="checkbox"
+//               checked={selectedTopics.length === topics.length && topics.length > 0}
+//               onChange={handleSelectAll}
+//             />
+//             <span style={{color: "black"}}>Select All</span>
+//           </label>
+//         </div>
+
+//         <div className="topics-list scrollable">
+//           {topics.map((topic, index) => (
+//             <label key={index} className="topic-input">
+//               <input
+//                 type="checkbox"
+//                 checked={selectedTopics.includes(topic)}
+//                 onChange={() => handleCheckboxChange(topic)}
+//               />
+//               <span style={{color: "black"}}>{topic}</span>
+//             </label>
+//           ))}
+//         </div>
+
+//         <div className="modal-actions">
+//           <button className="secondary-btn" onClick={onClose}>Cancel</button>
+//           <button className="primary-btn" onClick={handleSubmit} style={{backgroundColor: "#0366D6"}}>Done</button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default YearModal;
 import { useState, useEffect } from "react";
 import { FaTimes } from "react-icons/fa";
 import "./admin.css";
 
-const YearModal = ({ open, onClose, subject, topics, onSubmit }) => {
-  const [selectedTopics, setSelectedTopics] = useState([]);
+const YearModal = ({ open, onClose, subject }) => {
+  const [years, setYears] = useState([]);
+  const [selectedYears, setSelectedYears] = useState([]);
 
   useEffect(() => {
-    setSelectedTopics([]);
-  }, [subject, topics]);
+    if (!subject) return;
+    window.api.getYears(subject).then(setYears);
+    setSelectedYears([]);
+  }, [subject]);
 
   if (!open) return null;
 
-  const handleCheckboxChange = (topic) => {
-    if (selectedTopics.includes(topic)) {
-      setSelectedTopics(selectedTopics.filter((t) => t !== topic));
-    } else {
-      setSelectedTopics([...selectedTopics, topic]);
-    }
-  };
-
-  const handleSelectAll = () => {
-    if (selectedTopics.length === topics.length) {
-      setSelectedTopics([]);
-    } else {
-      setSelectedTopics([...topics]);
-    }
+  const toggleYear = (year) => {
+    setSelectedYears((prev) =>
+      prev.includes(year) ? prev.filter(y => y !== year) : [...prev, year]
+    );
   };
 
   const handleSubmit = () => {
-    onSubmit(subject, selectedTopics);
+    console.log("Selected years for", subject, selectedYears);
+    // Save selection to localStorage or state
+    localStorage.setItem(
+      "examConfig",
+      JSON.stringify({ subject, years: selectedYears })
+    );
     onClose();
   };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-card" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>
           <FaTimes />
         </button>
 
         <h3 className="modal-title">{subject} - Select Year</h3>
-        <p className="modal-subtitle">Choose one or more year for your practice test.</p>
-
-        <div className="select-all">
-          <label className="topic-input">
-            <input
-              type="checkbox"
-              checked={selectedTopics.length === topics.length && topics.length > 0}
-              onChange={handleSelectAll}
-            />
-            <span style={{color: "black"}}>Select All</span>
-          </label>
-        </div>
 
         <div className="topics-list scrollable">
-          {topics.map((topic, index) => (
-            <label key={index} className="topic-input">
+          {years.map(year => (
+            <label key={year} className="topic-input">
               <input
                 type="checkbox"
-                checked={selectedTopics.includes(topic)}
-                onChange={() => handleCheckboxChange(topic)}
+                checked={selectedYears.includes(year)}
+                onChange={() => toggleYear(year)}
               />
-              <span style={{color: "black"}}>{topic}</span>
+              <span style={{ color: "black" }}>{year}</span>
             </label>
           ))}
         </div>
 
         <div className="modal-actions">
           <button className="secondary-btn" onClick={onClose}>Cancel</button>
-          <button className="primary-btn" onClick={handleSubmit} style={{backgroundColor: "#0366D6"}}>Done</button>
+          <button className="primary-btn" onClick={handleSubmit}>Done</button>
         </div>
       </div>
     </div>

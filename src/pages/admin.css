@@ -7,6 +7,31 @@
  /* NOTES PAGE */
 /* SETTINGS PAGE */
 /* NEWS MODAL */
+.activation-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #0366D6;
+  background: transparent;
+  color: #0366D6;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.activation-btn:hover {
+  background: #0366D6;
+  color: #fff;
+}
+
+.activated-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #e6f4ea;
+  color: #1e7f43;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
 .manage-users-btn {
   width: 100%;
   margin-top: 10px;
