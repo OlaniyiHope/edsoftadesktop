@@ -101,10 +101,12 @@ useEffect(() => {
         <strong>Product Key</strong>
         <br />
         {/* <code style={{ fontSize: "0.85rem" }}>{productKey}</code> */}
-        <code style={{ fontSize: "0.85rem" }}>
+        {/* <code style={{ fontSize: "0.85rem" }}>
   {productKey.replace(/-/g, "")}
+</code> */}
+<code style={{ fontSize: "0.85rem", letterSpacing: "0.05em" }}>
+  {productKey.replace(/-/g, "").slice(0, 12).replace(/(.{4})/g, "$1-").slice(0, -1)}
 </code>
-
       </p>
     </>
   ) : (

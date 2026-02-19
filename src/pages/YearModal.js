@@ -98,15 +98,23 @@ const YearModal = ({ open, onClose, subject }) => {
     );
   };
 
+  // const handleSubmit = () => {
+  //   console.log("Selected years for", subject, selectedYears);
+  //   // Save selection to localStorage or state
+  //   localStorage.setItem(
+  //     "examConfig",
+  //     JSON.stringify({ subject, years: selectedYears })
+  //   );
+  //   onClose();
+  // };
   const handleSubmit = () => {
-    console.log("Selected years for", subject, selectedYears);
-    // Save selection to localStorage or state
-    localStorage.setItem(
-      "examConfig",
-      JSON.stringify({ subject, years: selectedYears })
-    );
-    onClose();
-  };
+  onSubmit(subject, selectedYears); // 👈 this was missing
+  localStorage.setItem(
+    "examConfig",
+    JSON.stringify({ subject, years: selectedYears })
+  );
+  onClose();
+};
 
   return (
     <div className="modal-overlay" onClick={onClose}>

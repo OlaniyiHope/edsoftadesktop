@@ -74,14 +74,29 @@ const handleActivationClick = () => {
   //     navigate("/study-material");
   //   }
   // };
-  const handleClick = (title) => {
+//   const handleClick = (title) => {
+//   if (title === "Practice for UTME") {
+//     navigate("/practice-exam");
+//   } else if (title === "Read/Listen to Study Material") {
+//     navigate("/study-material");
+//   } else if (title === "Join Forum") {
+//     window.open("https://www.facebook.com/groups/jambtutorials/", "_blank");
+//   }
+// };
+
+const handleClick = (title) => {
   if (title === "Practice for UTME") {
     navigate("/practice-exam");
   } else if (title === "Read/Listen to Study Material") {
     navigate("/study-material");
   } else if (title === "Join Forum") {
     window.open("https://www.facebook.com/groups/jambtutorials/", "_blank");
+  } else if (title === "Saved Question") {
+    navigate("/saved-questions"); // 👈 add this
   }
+   else if (title === "See Learning Recommendation") {
+  navigate("/recommendations");
+}
 };
 const [showNewsModal, setShowNewsModal] = useState(false);
 
@@ -153,7 +168,9 @@ useEffect(() => {
 </p>
 
 <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-  <button className="primary-btn2">Get started</button>
+<button className="primary-btn2" onClick={() => navigate("/study-material")}>
+  Get started
+</button>
 
   <button
     className={isActivated ? "activated-btn" : "activation-btn"}

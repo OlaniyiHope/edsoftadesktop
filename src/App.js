@@ -35,6 +35,8 @@ import Note from "./pages/Note";
 import Settings from "./pages/Settings";
 import ManageUser from "./pages/ManageUser";
 import Year from "./pages/Year";
+import SavedQuestions from "./pages/SavedQuestion";
+import Learning from "./pages/Learning";
 
 
 
@@ -53,10 +55,12 @@ const App = () => {
 
           <Route path="/recommendation" element={<Recommend />} />
           <Route path="/ask" element={<Ask />} />
+          <Route path="/saved-questions" element={<SavedQuestions />} />
 
         
          
           <Route path="/study" element={<Study />} />
+          <Route path="/recommendations" element={<Learning />} />
           <Route path="/practice-exam" element={<PracticeExam />} />
           <Route path="/note" element={<Note />} />
     <Route path="/settings" element={<Settings />} />

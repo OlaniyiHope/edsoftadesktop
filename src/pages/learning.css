@@ -1,0 +1,283 @@
+/* Learning Recommendations Page */
+
+.learning-page {
+  padding: 24px 32px;
+  overflow-y: auto;
+  background: #f9f9f9;
+  min-height: 100vh;
+}
+
+.learning-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.learning-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #333;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background: #eee;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0366D6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.refresh-btn:hover {
+  background: #0254b3;
+}
+
+.refresh-btn.spinning svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rec-intro {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 18px;
+}
+
+/* Toggle sections */
+.toggle-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 14px;
+  transition: background 0.15s;
+}
+
+.toggle-section:hover {
+  background: #f0f0f0;
+}
+
+/* Performance report */
+.performance-report,
+.full-performance {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.perf-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #333;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.perf-row:last-child {
+  border-bottom: none;
+}
+
+.perf-subjects {
+  margin-top: 14px;
+}
+
+.perf-subject-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.subject-tag {
+  font-size: 12px;
+  color: #0366D6;
+  min-width: 130px;
+}
+
+.bar-wrap {
+  flex: 1;
+  background: #e8e8e8;
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.bar-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #888;
+  margin-top: 6px;
+  padding-left: 142px;
+}
+
+/* Section headings */
+.section-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 20px 0 12px;
+}
+
+/* Recommendation cards */
+.rec-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.rec-icon {
+  font-size: 26px;
+  margin-top: 2px;
+}
+
+.rec-body {
+  flex: 1;
+}
+
+.rec-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.rec-sub {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.rec-action-btn {
+  background: #0366D6;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rec-action-btn:hover {
+  background: #0254b3;
+}
+
+/* UTME Grid */
+.utme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.utme-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  position: relative;
+}
+
+.utme-card:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.utme-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.utme-icon {
+  font-size: 14px;
+}
+
+.utme-icon.blue {
+  color: #0366D6;
+}
+
+.utme-icon.orange {
+  color: #e87c2a;
+}
+
+.utme-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.utme-meta {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.utme-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #888;
+}
+
+.utme-like {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  color: #0366D6;
+  font-size: 16px;
+}

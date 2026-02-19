@@ -201,25 +201,45 @@ const handleSubmit = () => {
     navigate("/login");
   };
 
-  const handleSaveQuestion = () => {
+//   const handleSaveQuestion = () => {
+//   if (!currentQuestion) return;
+
+//   const key = `${activeSubject}-${currentIndex}`;
+
+//   // avoid duplicates
+//   if (savedQuestions.find((q) => q.key === key)) return;
+
+//   setSavedQuestions((prev) => [
+//     ...prev,
+//     {
+//       ...currentQuestion,
+//       key,
+//       subject: activeSubject,
+//       index: currentIndex
+//     }
+//   ]);
+// };
+
+
+const handleSaveQuestion = () => {
   if (!currentQuestion) return;
 
   const key = `${activeSubject}-${currentIndex}`;
-
-  // avoid duplicates
   if (savedQuestions.find((q) => q.key === key)) return;
 
-  setSavedQuestions((prev) => [
-    ...prev,
-    {
-      ...currentQuestion,
-      key,
-      subject: activeSubject,
-      index: currentIndex
-    }
-  ]);
-};
+  const newQuestion = {
+    ...currentQuestion,
+    key,
+    subject: activeSubject,
+    index: currentIndex
+  };
 
+  const updated = [...savedQuestions, newQuestion];
+  setSavedQuestions(updated);
+
+  // 👇 persist to localStorage so SavedQuestions page can read it
+  localStorage.setItem("savedQuestions", JSON.stringify(updated));
+};
 const [calcValue, setCalcValue] = useState("");
 
 const handleCalc = (val) => {
