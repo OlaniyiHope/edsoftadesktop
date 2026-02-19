@@ -80,7 +80,7 @@ import { useState, useEffect } from "react";
 import { FaTimes } from "react-icons/fa";
 import "./admin.css";
 
-const YearModal = ({ open, onClose, subject }) => {
+const YearModal = ({ open, onClose, subject, onSubmit }) => {
   const [years, setYears] = useState([]);
   const [selectedYears, setSelectedYears] = useState([]);
 
