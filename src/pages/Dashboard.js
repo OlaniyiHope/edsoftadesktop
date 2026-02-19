@@ -67,13 +67,22 @@ const handleActivationClick = () => {
     "#f4f4f4", // Orange
     "#f4f4f4", // Gray
   ];
+  // const handleClick = (title) => {
+  //   if (title === "Practice for UTME") {
+  //     navigate("/practice-exam"); // Adjust the route as needed
+  //   }else if (title === "Read/Listen to Study Material"){
+  //     navigate("/study-material");
+  //   }
+  // };
   const handleClick = (title) => {
-    if (title === "Practice for UTME") {
-      navigate("/practice-exam"); // Adjust the route as needed
-    }else if (title === "Read/Listen to Study Material"){
-      navigate("/study-material");
-    }
-  };
+  if (title === "Practice for UTME") {
+    navigate("/practice-exam");
+  } else if (title === "Read/Listen to Study Material") {
+    navigate("/study-material");
+  } else if (title === "Join Forum") {
+    window.open("https://www.facebook.com/groups/jambtutorials/", "_blank");
+  }
+};
 const [showNewsModal, setShowNewsModal] = useState(false);
 
   
@@ -167,7 +176,7 @@ useEffect(() => {
     {[
   { icon: practiceIcon, title: "Practice for UTME" },
   { icon: studyIcon, title: "Read/Listen to Study Material" },
-  { icon: gamesIcon, title: "Play Games" },
+  // { icon: gamesIcon, title: "Play Games" },
   { icon: savedIcon, title: "Saved Question" },
 
     ].map((item, index) => (
@@ -199,7 +208,7 @@ useEffect(() => {
       // { icon: "fas fa-globe", title: "See Learning Recommendation" },
 
     
-  { icon: searchIcon, title: "Search for Tutors" },
+  // { icon: searchIcon, title: "Search for Tutors" },
   { icon: joinIcon, title: "Join Forum" },
   { icon: forumIcon, title: "See Learning Recommendation" },
 
@@ -233,7 +242,7 @@ useEffect(() => {
         <aside className="right-section">
           <div className="promo-card">
             <div className="circle">SSCE</div>
-            <h4>More from Edu Pro Solution</h4>
+            <h4>More from EdSofta</h4>
             <p>
               Get practicing with our prep app for your WAEC/SSCE exam.
             </p>

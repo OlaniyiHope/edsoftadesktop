@@ -150,9 +150,9 @@ useEffect(() => {
         <button   onClick={() => navigate("/study-material")}>
           <FaStickyNote /> Notes
         </button>
-     <button onClick={() => setShowNewsModal(true)}>
+     {/* <button onClick={() => setShowNewsModal(true)}>
   <FaNewspaper /> News
-</button>
+</button> */}
 
         <button onClick={() => navigate("/settings")}>
           <FaCog /> Settings
