@@ -11,6 +11,7 @@ import Download from "./pages/Download";
 import Exam from "./pages/Exam";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import ContentUpdate from "./pages/ContentUpdate";
 import Practice from "./pages/Practice";
 import PracticeExam from "./pages/PracticeExam";
 import Pricing from "./pages/Pricing";
@@ -83,6 +84,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/service" element={<Services />} />
           <Route path="/download" element={<Download />} />
+          <Route path="/content-update" element={<ContentUpdate />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/start-exam" element={<Exam />} />

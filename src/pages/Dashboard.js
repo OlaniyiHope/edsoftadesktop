@@ -16,6 +16,7 @@ import { useNavigate } from "react-router-dom";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { loadResults } from "../utils/resultsStore";
 import useAuth from "../hooks/useAuth";
 import AddUser from "./AddUser";
 import "./admin.css";
@@ -53,7 +54,13 @@ const handleActivationClick = () => {
     navigate("/activate"); // 👈 wherever your activation page is
   }
 };
+const [latestResult, setLatestResult] = useState(null);
 
+useEffect(() => {
+  loadResults()
+    .then((results) => setLatestResult(results[0] ?? null))
+    .catch((err) => console.error("Could not load latest result:", err));
+}, []);
   // Paginate the cards
 
   const boxColors = [
@@ -265,22 +272,31 @@ useEffect(() => {
             </p>
             <button className="primary-btn small" style={{backgroundColor: "#0366D6"}}>Download app</button>
           </div>
+<div className="report-card">
+  <h4>Latest test report</h4>
 
-          <div className="report-card">
-            <h4>Latest test report</h4>
-            <p>
-              You scored a total of <strong>30/100</strong> in Physics,
-              Chemistry & Mathematics
-            </p>
-     <button
-  className="outline-btn"
-  onClick={() => navigate("/history")}
->
-  View result history
-</button>
+  {latestResult ? (
+    <>
+      <p>
+        You scored a total of{" "}
+        <strong>
+          {latestResult.score}/{latestResult.total}
+        </strong>{" "}
+        ({latestResult.percent}%) in{" "}
+        {latestResult.subjects.map((s) => s.subject).join(", ")}
+      </p>
+      <p className="subtitle">
+        Taken on {new Date(latestResult.takenAt).toLocaleString()}
+      </p>
+    </>
+  ) : (
+    <p>No test taken yet. Take a practice exam to see your report here.</p>
+  )}
 
-
-          </div>
+  <button className="outline-btn" onClick={() => navigate("/history")}>
+    View result history
+  </button>
+</div>
         </aside>
       </div>
     </main>

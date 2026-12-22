@@ -13,6 +13,8 @@ import {
   FaStickyNote
 } from "react-icons/fa";
 import useAuth from "../hooks/useAuth";
+import { buildResultRecord } from "../utils/performance";
+import { saveResult } from "../utils/resultsStore";
 
 const Start = () => {
   const [activeTab, setActiveTab] = useState("key");
@@ -153,7 +155,62 @@ const [reportText, setReportText] = useState("");
   //     }
   //   });
   // };
-const handleSubmit = () => {
+// const handleSubmit = () => {
+//   const allQuestions = Object.keys(questionsBySubject)
+//     .map((sub) =>
+//       questionsBySubject[sub].map((q, i) => ({
+//         ...q,
+//         subject: sub,
+//         localIndex: i,
+//         key: `${sub}-${i}`
+//       }))
+//     )
+//     .flat();
+
+//   let correctAnswers = 0;
+
+//   allQuestions.forEach((q) => {
+//     const userAnswer = answers[`${q.subject}-${q.localIndex}`];
+//     const correctAnswer = q.Answer?.replace(/<[^>]*>/g, "").trim();
+
+//     if (userAnswer && userAnswer === correctAnswer) correctAnswers++;
+//   });
+
+//   // Grab active profile and exam ID
+//   const activeProfileId = localStorage.getItem("activeProfileId");
+//   const examId = localStorage.getItem("activeExamId"); // or wherever you store exam ID
+
+//   if (activeProfileId && examId) {
+//     // Save exam result
+//     window.api.saveExamResult({
+//       profileId: parseInt(activeProfileId),
+//       examId: parseInt(examId),
+//       score: correctAnswers
+//     });
+//   }
+
+//   // Navigate to performance history
+//   navigate("/performance-history", {
+//     state: {
+//       questions: allQuestions,
+//       answers
+//     }
+//   });
+// };
+
+
+const handleSubmit = async () => {
+  const profileId = parseInt(localStorage.getItem("activeProfileId"), 10);
+  const examId = parseInt(localStorage.getItem("activeExamId"), 10);
+
+  const record = buildResultRecord({ examId, profileId, questionsBySubject, answers });
+
+  try {
+    await saveResult(record);
+  } catch (err) {
+    console.error("Could not save exam result:", err);
+  }
+
   const allQuestions = Object.keys(questionsBySubject)
     .map((sub) =>
       questionsBySubject[sub].map((q, i) => ({
@@ -165,37 +222,10 @@ const handleSubmit = () => {
     )
     .flat();
 
-  let correctAnswers = 0;
-
-  allQuestions.forEach((q) => {
-    const userAnswer = answers[`${q.subject}-${q.localIndex}`];
-    const correctAnswer = q.Answer?.replace(/<[^>]*>/g, "").trim();
-
-    if (userAnswer && userAnswer === correctAnswer) correctAnswers++;
-  });
-
-  // Grab active profile and exam ID
-  const activeProfileId = localStorage.getItem("activeProfileId");
-  const examId = localStorage.getItem("activeExamId"); // or wherever you store exam ID
-
-  if (activeProfileId && examId) {
-    // Save exam result
-    window.api.saveExamResult({
-      profileId: parseInt(activeProfileId),
-      examId: parseInt(examId),
-      score: correctAnswers
-    });
-  }
-
-  // Navigate to performance history
   navigate("/performance-history", {
-    state: {
-      questions: allQuestions,
-      answers
-    }
+    state: { questions: allQuestions, answers }
   });
 };
-
   const handleLogout = () => {
     logout();
     navigate("/login");

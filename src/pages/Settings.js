@@ -33,7 +33,14 @@ useEffect(() => {
         </button>
         <h2>Settings</h2>
 
-        <button className="primary-btn-sm">Check for app updates</button>
+        {/* <button className="primary-btn-sm">Check for app updates</button> */}
+        <button className="primary-btn-sm" onClick={() => navigate("/content-update")}>
+  Check for app updates
+</button>
+
+<button className="primary-btn-sm" onClick={() => navigate("/content-update")}>
+  Check for content updates
+</button>
       </div>
 
       {/* Notifications */}
